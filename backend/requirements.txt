@@ -1,0 +1,16 @@
+# Web server
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+# Audio analysis
+numpy>=1.26
+scipy>=1.11
+librosa>=0.10.2
+soundfile>=0.12
+soxr>=0.3
+mutagen>=1.47
+
+# Stem separation (Demucs). torch is installed separately by the start script / Dockerfile
+# so that the right GPU or CPU build gets picked.
+demucs==4.0.1

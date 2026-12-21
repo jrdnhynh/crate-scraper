@@ -1,0 +1,322 @@
+@import "@fontsource/silkscreen/400.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Crate Scraper design tokens: early-2000s Australian design portal.
+   Light, grey, technical. One accent colour, used rarely.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-bg: #e6e6e0;
+  --color-panel: #dcdfe3;
+  --color-panel-alt: #d2d6db;
+  --color-row: #e3e6e9;
+  --color-slate: #7a8590;
+  --color-slate-dark: #66717c;
+  --color-ink: #4a4a4a;
+  --color-ink-2: #8a8f94;
+  --color-ink-3: #b0b4b8;
+  --color-line: #c3c8cd;
+  --color-tile: #bfc4c9;
+  --color-tile-icon: #e4e7ea;
+  --color-accent: #4b5e1e;
+  --color-accent-hi: #6b8230;
+  --color-warn: #a33a2a;
+
+  --font-pixel: "Silkscreen", "Tiny5", monospace;
+  --font-body: Verdana, Tahoma, Geneva, sans-serif;
+  --font-display: "Space Mono", "Courier Prime", "Courier New", monospace;
+}
+
+html {
+  background: var(--color-bg);
+}
+body {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+* {
+  border-radius: 0 !important; /* no rounded corners anywhere */
+  box-shadow: none !important; /* no drop shadows anywhere */
+}
+
+::selection {
+  background: var(--color-slate);
+  color: #fff;
+}
+
+/* Pixel font: only ever at its native 8px (or 16px) so it stays crisp. */
+.pix {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  line-height: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  white-space: nowrap;
+}
+.pix-16 {
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.display {
+  font-family: var(--font-display);
+  color: #6f7276;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  position: relative;
+  background: var(--color-panel);
+  border: 7px solid #fff;
+  margin-bottom: 26px; /* room for the hanging label tab */
+}
+.panel-tab {
+  position: absolute;
+  left: -7px;
+  top: 100%;
+  margin-top: 7px;
+  min-width: 112px;
+  padding: 2px 6px 1px;
+  background: #fff;
+  color: var(--color-ink);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  padding: 1px 0 3px;
+}
+.chip {
+  background: var(--color-slate);
+  color: #fff;
+  padding: 1px 4px;
+  min-width: 100px;
+}
+.head-link {
+  color: var(--color-ink);
+  padding: 1px 4px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.head-link:hover:not(:disabled) {
+  background: var(--color-slate);
+  color: #fff;
+}
+.head-link:disabled {
+  color: var(--color-ink-3);
+  cursor: default;
+}
+.head-link.on {
+  color: var(--color-accent);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fff;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  padding: 4px 8px 3px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: var(--color-slate);
+  border-color: var(--color-slate);
+  color: #fff;
+}
+.btn:disabled {
+  color: var(--color-ink-3);
+  cursor: default;
+}
+.btn-accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--color-accent-hi);
+  border-color: var(--color-accent-hi);
+}
+
+/* ---------- Nav tabs ---------- */
+.nav-tab {
+  display: block;
+  background: #fff;
+  color: var(--color-ink);
+  padding: 2px 6px 1px;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.nav-tab:hover {
+  background: var(--color-slate);
+  color: #fff;
+}
+.nav-tab.active {
+  background: var(--color-slate);
+  color: #fff;
+}
+
+/* ---------- Lists ---------- */
+.rows > :nth-child(odd) {
+  background: var(--color-row);
+}
+.rows > :nth-child(even) {
+  background: var(--color-panel);
+}
+
+/* Thin grey scrollbar with small arrow buttons. */
+.scroll {
+  overflow-y: auto;
+  scrollbar-color: var(--color-ink-3) #fff;
+  scrollbar-width: thin;
+}
+.scroll::-webkit-scrollbar {
+  width: 11px;
+}
+.scroll::-webkit-scrollbar-track {
+  background: #fff;
+  border-left: 1px solid var(--color-line);
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border: 2px solid #fff;
+}
+.scroll::-webkit-scrollbar-button:single-button {
+  display: block;
+  height: 11px;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.scroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 4 L3.5 0 L7 4Z' fill='%238A8F94'/%3E%3C/svg%3E");
+}
+.scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0 L3.5 4 L7 0Z' fill='%238A8F94'/%3E%3C/svg%3E");
+}
+
+/* ---------- Progress ---------- */
+.progress-track {
+  height: 5px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--color-slate);
+  transition: width 400ms linear;
+}
+
+/* ---------- Drop zone "photo" (washed-out sky + grass, CSS only) ---------- */
+.sky {
+  background:
+    radial-gradient(ellipse 60% 35% at 22% 30%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(ellipse 45% 25% at 70% 22%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(ellipse 35% 18% at 88% 48%, rgba(255, 255, 255, 0.6), transparent 70%),
+    repeating-linear-gradient(97deg, rgba(150, 190, 120, 0) 0 3px, rgba(150, 190, 120, 0.18) 3px 4px, rgba(150, 190, 120, 0) 4px 9px),
+    linear-gradient(180deg, #a9c6e3 0%, #c3d8ec 38%, #dfe9ef 56%, #c7dcae 62%, #b2cf96 78%, #a7c78b 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 42%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 100%, 0 0;
+  background-repeat: no-repeat;
+}
+.sky.drag {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* ---------- Tooltips ---------- */
+.term {
+  border-bottom: 1px dotted var(--color-ink-2);
+  cursor: help;
+}
+.tip {
+  position: absolute;
+  z-index: 50;
+  width: 220px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+/* ---------- Category tiles ---------- */
+.tile {
+  width: 34px;
+  height: 34px;
+  background: var(--color-tile);
+  color: var(--color-tile-icon);
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+}
+.tile:hover:not(:disabled) {
+  background: var(--color-slate);
+  color: #fff;
+}
+.tile.active {
+  background: var(--color-slate);
+  color: #fff;
+}
+.tile:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-slate);
+}
+select {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  font-family: var(--font-body);
+  font-size: 11px;
+  padding: 1px 2px;
+}
+
+/* One-shot playhead sweeping across the thumbnail. */
+.sweep {
+  left: 0;
+  animation-name: sweep;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes sweep {
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+  }
+  .progress-fill {
+    transition: none;
+  }
+}
