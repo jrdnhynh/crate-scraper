@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the Windows installer on Linux or Mac without Wine:
-# electron-builder makes the app folder, then NSIS packs it with build/installer.nsi.
+# electron-builder makes the app folder, then NSIS packs it with nsis/installer.nsi.
 set -e
 cd "$(dirname "$0")/.."
 VERSION=$(node -p "require('./package.json').version")
@@ -12,5 +12,5 @@ if [ -z "$NSIS" ]; then
   NSIS=$(ls -d "$HOME"/.cache/electron-builder/nsis-3*/nsis-3* | head -1)
 fi
 OS=linux; [ "$(uname)" = Darwin ] && OS=mac
-NSISDIR="$NSIS" "$NSIS/$OS/makensis" -V2 -DVERSION="$VERSION" build/installer.nsi
+NSISDIR="$NSIS" "$NSIS/$OS/makensis" -V2 -DVERSION="$VERSION" nsis/installer.nsi
 ls -la release/*.exe

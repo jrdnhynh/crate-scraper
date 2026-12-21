@@ -20,8 +20,8 @@ SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 BrandingText "${APP} ${VERSION}"
 
-!define MUI_ICON "icon.ico"
-!define MUI_UNICON "icon.ico"
+!define MUI_ICON "..\build\icon.ico"
+!define MUI_UNICON "..\build\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TEXT "This installs ${APP} on your computer.$\r$\n$\r$\nDrop in a song from your CD collection and get a sorted sample kit. Everything runs on your own computer, using your graphics card.$\r$\n$\r$\nClick Next to continue."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
