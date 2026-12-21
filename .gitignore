@@ -1,0 +1,16 @@
+data/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.tsbuildinfo
+# made by the frontend build (scripts/fetch-pyodide.mjs, scripts/build-engine.mjs)
+frontend/public/pyodide/
+frontend/public/engine/
+frontend/public/ort/
+# desktop app build output
+desktop/node_modules/
+desktop/site/
+desktop/release/

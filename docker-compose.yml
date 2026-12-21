@@ -1,0 +1,9 @@
+# Start with:  docker compose up --build     then open http://localhost:8000
+services:
+  crate-scraper:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data   # your kits, history and the downloaded AI model live here
+    restart: unless-stopped

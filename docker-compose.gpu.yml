@@ -1,0 +1,14 @@
+# NVIDIA GPU version (Linux or Windows with WSL2 + NVIDIA Container Toolkit):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+services:
+  crate-scraper:
+    build:
+      args:
+        TORCH_INDEX: default  # PyPI's Linux build has CUDA (works with RTX 50-series)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

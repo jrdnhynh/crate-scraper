@@ -1,0 +1,54 @@
+{
+  "name": "crate-scraper",
+  "productName": "Crate Scraper",
+  "version": "1.0.0",
+  "description": "Turn a song from your CD collection into a sorted sample kit.",
+  "author": "Crate Scraper",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "site": "node scripts/copy-site.cjs",
+    "start": "npm run site && electron .",
+    "dist": "npm run site && electron-builder --win nsis",
+    "dist:mac": "npm run site && electron-builder --mac dmg",
+    "dist:linux": "npm run site && electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.cratescraper.desktop",
+    "productName": "Crate Scraper",
+    "files": [
+      "main.cjs",
+      "site/**",
+      "build/icon.png"
+    ],
+    "asar": false,
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Crate Scraper",
+      "artifactName": "CrateScraper-Setup.exe"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.music"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Audio"
+    }
+  }
+}
