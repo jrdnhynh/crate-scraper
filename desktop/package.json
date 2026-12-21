@@ -1,7 +1,7 @@
 {
   "name": "crate-scraper",
   "productName": "Crate Scraper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn a song from your CD collection into a sorted sample kit.",
   "author": "Crate Scraper",
   "main": "main.cjs",
